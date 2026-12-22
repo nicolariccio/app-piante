@@ -1,4 +1,4 @@
-# Piante sul balcone
+# piantaLa
 
 Fotografi una pianta, l'app la riconosce e ti dice quando annaffiarla.
 
