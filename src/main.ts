@@ -1,7 +1,7 @@
 import './style.css';
 import plants from './plants.json';
 import { SOGLIA } from './ranking';
-import { riconosci } from './recognizer';
+import { ErroreAnalisi, riconosci } from './recognizer';
 import { quandoAnnaffiare } from './watering';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -155,7 +155,15 @@ async function analizza(file: File) {
   } catch (errore) {
     console.error(errore);
     if (mia !== richiesta) return;
-    stato.textContent = 'Non sono riuscito ad analizzare la foto. Controlla la connessione e riprova.';
+    const messaggi = {
+      foto: 'Non riesco a leggere questa foto. Provane un’altra, o scattala dall’app.',
+      modello: 'Non riesco ad avviare il riconoscimento. Controlla la connessione, ricarica la pagina e riprova.',
+      analisi: 'L’analisi si è interrotta. Chiudi le altre app, ricarica la pagina e riprova.',
+    };
+    const fase = errore instanceof ErroreAnalisi ? errore.fase : 'analisi';
+    const dettaglio = document.createElement('small');
+    dettaglio.textContent = `Dettaglio: ${fase} – ${errore instanceof Error ? errore.message : String(errore)}`.slice(0, 220);
+    stato.replaceChildren(messaggi[fase], dettaglio);
     mostraStato('errore');
   }
 }
