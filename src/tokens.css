@@ -1,0 +1,113 @@
+/*
+ * Design token di "Piante sul balcone".
+ * Verde per le azioni, blu per l'acqua. Testo almeno 4,5:1, bordi dei controlli almeno 3:1.
+ * I componenti usano solo queste variabili, mai valori scritti a mano.
+ */
+:root {
+  /* Colori: superfici e testo */
+  --color-bg: #f6f7f2;
+  --color-surface: #ffffff;
+  --color-surface-2: #eaf0e6;
+  --color-text: #18241b;
+  --color-text-muted: #4d5c50;
+  --color-border: #6f8272; /* controlli */
+  --color-border-subtle: #dce3d9; /* solo separatori decorativi */
+
+  /* Colori: azioni */
+  --color-primary: #256b3a;
+  --color-primary-hover: #1d5a30;
+  --color-primary-active: #174a27;
+  --color-on-primary: #ffffff;
+
+  /* Colori: significato */
+  --color-water: #1c5880;
+  --color-water-bg: #e5f0f8;
+  --color-warning: #754b00;
+  --color-warning-bg: #fff2d4;
+  --color-error: #9f2419;
+  --color-error-bg: #fdebe9;
+
+  /* Tipografia */
+  --font-family: system-ui, sans-serif;
+  --font-size-answer: 1.75rem; /* 28 */
+  --line-height-answer: 2.125rem; /* 34 */
+  --font-size-title: 1.5rem; /* 24 */
+  --line-height-title: 1.875rem; /* 30 */
+  --font-size-heading: 1.125rem; /* 18 */
+  --line-height-heading: 1.5rem; /* 24 */
+  --font-size-body: 1rem; /* 16 */
+  --line-height-body: 1.5rem; /* 24 */
+  --font-size-small: 0.875rem; /* 14 */
+  --line-height-small: 1.25rem; /* 20 */
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Spazi */
+  --space-1: 0.25rem; /* 4 */
+  --space-2: 0.5rem; /* 8 */
+  --space-3: 0.75rem; /* 12 */
+  --space-4: 1rem; /* 16 */
+  --space-5: 1.5rem; /* 24 */
+  --space-6: 2rem; /* 32 */
+  --space-7: 3rem; /* 48 */
+
+  /* Forme */
+  --radius-field: 0.5rem; /* 8 */
+  --radius-control: 0.75rem; /* 12 */
+  --radius-card: 1rem; /* 16 */
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --border-width-selected: 2px;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.08);
+  --shadow-raised: 0 4px 16px rgb(0 0 0 / 0.1);
+
+  /* Dimensioni e stati */
+  --size-touch: 2.75rem; /* 44 */
+  --size-content: 30rem;
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+  --press-scale: 0.98;
+  --opacity-disabled: 0.5;
+
+  /* Movimento */
+  --duration-press: 120ms;
+  --duration-enter: 200ms;
+  --easing: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #111612;
+    --color-surface: #1a211c;
+    --color-surface-2: #232d26;
+    --color-text: #e9f0e8;
+    --color-text-muted: #a8b8ab;
+    --color-border: #738a79;
+    --color-border-subtle: #2e3930;
+
+    --color-primary: #8fd19e;
+    --color-primary-hover: #a5ddb1;
+    --color-primary-active: #79c08a;
+    --color-on-primary: #0d1f11;
+
+    --color-water: #93ccf2;
+    --color-water-bg: #132a3a;
+    --color-warning: #f2c25b;
+    --color-warning-bg: #33270b;
+    --color-error: #ffb4ab;
+    --color-error-bg: #3b1512;
+
+    /* In scuro le schede si distinguono con la superficie, non con l'ombra. */
+    --shadow-card: none;
+    --shadow-raised: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-press: 0ms;
+    --duration-enter: 0ms;
+    --press-scale: 1;
+  }
+}
