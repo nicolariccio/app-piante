@@ -1,0 +1,184 @@
+@import './tokens.css';
+
+/* ---------- Base ---------- */
+:root {
+  color-scheme: light dark;
+  font-family: var(--font-family);
+  font-size: 100%;
+  line-height: var(--line-height-body);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--color-bg); color: var(--color-text); }
+h1, h2, p, ul { margin: 0; }
+h2, legend { font-size: var(--font-size-heading); line-height: var(--line-height-heading); font-weight: var(--font-weight-semibold); }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+legend { padding: 0; margin-bottom: var(--space-3); }
+.icona { flex: none; width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Layout: una colonna sul telefono, due da 48rem ---------- */
+main {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+  max-width: var(--size-content);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4) var(--space-7);
+}
+h1 { display: flex; align-items: center; gap: var(--space-2); font-size: var(--font-size-title); line-height: var(--line-height-title); font-weight: var(--font-weight-bold); }
+h1 .icona { color: var(--color-primary); }
+.intro { margin-top: var(--space-2); color: var(--color-text-muted); }
+main:not([data-stato='iniziale']) :is(.intro, .solo-iniziale, .guida) { display: none; }
+.colonna-foto, .colonna-risposta, #risultato, .campo { grid-template-columns: minmax(0, 1fr); }
+.colonna-foto, .colonna-risposta { display: grid; gap: var(--space-3); align-content: start; }
+.colonna-risposta { gap: var(--space-5); }
+
+/* ---------- Bottoni ---------- */
+.bottone {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 3.25rem;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width-selected) solid var(--color-primary);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--duration-press) var(--easing), transform var(--duration-press) var(--easing);
+}
+.bottone.primario { background: var(--color-primary); color: var(--color-on-primary); }
+.bottone input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.bottone:active { background: var(--color-surface-2); transform: scale(var(--press-scale)); }
+.bottone.primario:active { background: var(--color-primary-active); border-color: var(--color-primary-active); }
+.bottone:has(input:disabled) { opacity: var(--opacity-disabled); cursor: progress; transform: none; }
+.azioni, .azioni-errore { display: grid; gap: var(--space-2); }
+/* Dopo la prima foto i bottoni passano in secondo piano: in evidenza c'è la risposta. */
+/* Due colonne finché ci stanno: con il testo ingrandito vanno una sotto l'altra. */
+main:not([data-stato='iniziale']) .azioni { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
+main:not([data-stato='iniziale']) .azioni .bottone {
+  min-height: var(--size-touch);
+  padding: var(--space-2);
+  border: var(--border-width) solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-size-small);
+}
+
+/* ---------- Foto ---------- */
+.foto { position: relative; overflow: hidden; border-radius: var(--radius-card); }
+.foto:has(img[hidden]) { display: none; }
+#anteprima { display: block; width: 100%; height: 11rem; object-fit: cover; }
+[data-stato='attesa'] .foto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--color-bg) 70%, transparent), transparent) 0 -100% / 100% 50% no-repeat;
+  animation: scansione 1.4s linear infinite;
+}
+@keyframes scansione { to { background-position: 0 200%; } }
+
+/* ---------- Iniziale (vuoto) ---------- */
+.guida { padding-top: var(--space-4); border-top: var(--border-width) solid var(--color-border-subtle); }
+.guida ul { display: grid; gap: var(--space-4); margin-top: var(--space-4); padding: 0; list-style: none; color: var(--color-text-muted); }
+.guida li { display: flex; gap: var(--space-3); }
+.guida .icona { margin-top: 0.125em; color: var(--color-primary); }
+
+/* ---------- Messaggi: attesa, non riconosciuta, errore ---------- */
+#stato:empty { position: absolute; }
+[data-stato='attesa'] #stato { display: flex; gap: var(--space-3); align-items: center; }
+[data-stato='attesa'] #stato::before {
+  content: '';
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 3px solid var(--color-border-subtle);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: gira 0.8s linear infinite;
+}
+@keyframes gira { to { transform: rotate(1turn); } }
+:is([data-stato='sconosciuta'], [data-stato='errore']) #stato { padding: var(--space-4); border-left: 4px solid; border-radius: var(--radius-field); }
+[data-stato='sconosciuta'] #stato { background: var(--color-warning-bg); border-color: var(--color-warning); }
+[data-stato='errore'] #stato { background: var(--color-error-bg); border-color: var(--color-error); }
+main:not([data-stato='errore']) .azioni-errore { display: none; }
+
+/* ---------- Risposta: l'unico blocco colorato ---------- */
+#risultato { display: grid; gap: var(--space-4); }
+.risposta { padding: var(--space-5) var(--space-4); border-radius: var(--radius-card); background: var(--color-water-bg); box-shadow: var(--shadow-raised); animation: entra var(--duration-enter) var(--easing); }
+@keyframes entra { from { opacity: 0; transform: translateY(var(--space-2)); } }
+.pianta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); font-weight: var(--font-weight-semibold); }
+.pianta i { color: var(--color-text-muted); font-size: var(--font-size-small); font-weight: var(--font-weight-regular); }
+#quando { margin-top: var(--space-2); color: var(--color-water); font-size: var(--font-size-answer); line-height: var(--line-height-answer); font-weight: var(--font-weight-bold); text-wrap: balance; }
+#quando:focus { outline: none; }
+#data { margin-top: var(--space-1); }
+#data:empty { display: none; }
+
+/* ---------- Alternative e menu a tendina ---------- */
+summary { display: flex; align-items: center; min-height: var(--size-touch); color: var(--color-primary); font-weight: var(--font-weight-semibold); cursor: pointer; border-radius: var(--radius-field); }
+summary::before { content: ''; flex: none; width: 0.5em; height: 0.5em; margin: 0 var(--space-3) 0 var(--space-1); border: solid currentColor; border-width: 2px 2px 0 0; rotate: 45deg; transition: rotate var(--duration-enter) var(--easing); }
+details[open] > summary::before { rotate: 135deg; }
+details[open] > summary { margin-bottom: var(--space-3); }
+.solo-elenco > summary { display: none; }
+#candidati { display: grid; gap: var(--space-2); margin-bottom: var(--space-4); }
+.campo { display: grid; gap: var(--space-2); color: var(--color-text-muted); }
+select { width: 100%; min-height: var(--size-touch); padding: var(--space-2) var(--space-3); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-field); background: var(--color-surface); color: var(--color-text); font: inherit; cursor: pointer; }
+
+/* ---------- Opzioni: righe per le piante, pillole per le date ---------- */
+.opzione {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-touch);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--duration-press) var(--easing), transform var(--duration-press) var(--easing);
+}
+.opzione input { position: absolute; opacity: 0; pointer-events: none; }
+.opzione small { display: block; color: var(--color-text-muted); font-size: var(--font-size-small); font-style: italic; }
+.opzione:active { transform: scale(var(--press-scale)); }
+/* Selezionato: bordo, sfondo e spunta, non solo il colore. */
+.opzione:has(input:checked) { border-color: var(--color-primary); box-shadow: inset 0 0 0 1px var(--color-primary); background: var(--color-surface-2); font-weight: var(--font-weight-semibold); }
+.opzione:has(input:checked)::after { content: ''; flex: none; width: 0.35em; height: 0.7em; margin: 0 0 0.2em auto; border: solid var(--color-primary); border-width: 0 2px 2px 0; rotate: 45deg; }
+#ultima { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+#ultima .opzione { border-radius: var(--radius-pill); }
+
+/* ---------- Cura: testo semplice, senza riquadro ---------- */
+.cura { margin-top: var(--space-6); padding-top: var(--space-4); border-top: var(--border-width) solid var(--color-border-subtle); }
+.cura p { margin-top: var(--space-2); }
+#consiglio { color: var(--color-text-muted); }
+
+/* ---------- Hover (solo col puntatore) e focus (solo da tastiera) ---------- */
+@media (hover: hover) {
+  .bottone:not(:has(input:disabled)):hover, main:not([data-stato='iniziale']) .azioni .bottone:not(:has(input:disabled)):hover, .opzione:hover, select:hover, summary:hover { background-color: var(--color-surface-2); }
+  .bottone.primario:not(:has(input:disabled)):hover { background-color: var(--color-primary-hover); border-color: var(--color-primary-hover); }
+  main:not([data-stato='iniziale']) .azioni .bottone.primario:hover { background-color: var(--color-surface-2); border-color: var(--color-primary); }
+}
+:is(.bottone:has(input:focus-visible), .opzione:has(input:focus-visible), button:focus-visible, select:focus-visible, summary:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-primary);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ---------- Schermi larghi ---------- */
+@media (min-width: 48rem) {
+  main { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-6) var(--space-7); max-width: 60rem; padding-top: var(--space-7); }
+  header { grid-column: 1 / -1; }
+  .colonna-foto { position: sticky; top: var(--space-5); align-self: start; }
+  #anteprima { height: auto; aspect-ratio: 1; }
+  .guida { padding-top: 0; border-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

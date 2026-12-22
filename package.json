@@ -1,0 +1,24 @@
+{
+  "name": "piantala",
+  "version": "0.1.0",
+  "private": true,
+  "engines": { "node": "^22.12 || >=24" },
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/fetch-model.mjs",
+    "predev": "npm run setup",
+    "dev": "vite --host",
+    "prebuild": "npm run setup",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "onnxruntime-web": "^1.31.1"
+  }
+}
