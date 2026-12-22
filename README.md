@@ -62,3 +62,9 @@ python tools/build_embeddings.py
 
 - `npm test`: test della logica
 - `npm run build`: versione da pubblicare in `dist/`
+
+## Pubblicazione su GitHub Pages
+
+A ogni push su `main`, `.github/workflows/pages.yml` esegue i test, compila e pubblica l'app.
+Va attivato una volta in **Settings → Pages → Source: GitHub Actions**.
+Il sito pubblicato è visibile a chiunque; da un repository privato serve un piano GitHub a pagamento.
