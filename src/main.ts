@@ -12,10 +12,29 @@ const candidati = $('candidati');
 const elenco = $<HTMLSelectElement>('elenco');
 const scheda = $('scheda');
 const ultima = $('ultima');
+const schermata = document.querySelector('main')!;
+const dettagli = $('dettagli');
+const alternative = $<HTMLDetailsElement>('alternative');
 
 let scelta: string | null = null;
 let giorniFa: number | null = null;
 let richiesta = 0;
+let ultimoFile: File | null = null; // serve solo a "Riprova"
+
+type Stato = 'iniziale' | 'attesa' | 'risultato' | 'sconosciuta' | 'errore';
+
+/** Aspetto della schermata: il CSS decide cosa mostrare in base a data-stato. */
+function mostraStato(nuovo: Stato) {
+  schermata.dataset.stato = nuovo;
+  for (const id of ['scatta', 'galleria']) $<HTMLInputElement>(id).disabled = nuovo === 'attesa';
+}
+
+/** Senza una pianta riconosciuta, l'elenco è l'unica strada: resta aperto. */
+function mostraAlternative(soloElenco: boolean) {
+  alternative.open = soloElenco;
+  alternative.classList.toggle('solo-elenco', soloElenco);
+  $('etichetta-elenco').textContent = soloElenco ? 'Cerca la pianta nell’elenco' : 'Oppure cercala nell’elenco';
+}
 
 function radio(nome: string, testo: string, sotto: string, onScelta: () => void): HTMLLabelElement {
   const label = document.createElement('label');
@@ -37,22 +56,31 @@ function radio(nome: string, testo: string, sotto: string, onScelta: () => void)
 
 function mostraScheda() {
   const pianta = plants.find((p) => p.id === scelta);
-  scheda.hidden = !pianta;
+  scheda.hidden = dettagli.hidden = !pianta;
   if (!pianta) return;
   const c = quandoAnnaffiare(pianta, giorniFa);
   const giorni = (n: number) => (n === 1 ? '1 giorno' : `${n} giorni`);
+  const risposto = ultima.querySelector('input:checked') !== null;
   let quando: string;
-  if (c.traGiorni === null) {
-    quando = 'Tocca il terriccio: se è asciutto 2 cm sotto, annaffia oggi.';
+  let data = '';
+  if (!risposto) {
+    quando = 'Manca un dettaglio';
+    data = 'Dimmi qui sotto l’ultima annaffiatura.';
+  } else if (c.traGiorni === null) {
+    quando = 'Tocca il terriccio';
+    data = 'Se è asciutto 2 cm sotto, annaffia oggi.';
   } else if (c.traGiorni === 0) {
     quando = 'Annaffia oggi';
   } else {
-    const data = c.data!.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
-    quando = `Annaffia tra ${giorni(c.traGiorni)}: ${data}`;
+    quando = `Annaffia tra ${giorni(c.traGiorni)}`;
+    data = c.data!.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
   }
+  $('nome').textContent = pianta.nome;
+  $('scientifico').textContent = pianta.scientifico;
   $('quando').textContent = quando;
+  $('data').textContent = data;
   $('ritmo').textContent =
-    `${pianta.nome} in ${c.stagione}: ` +
+    `In ${c.stagione}, in vaso all’aperto: ` +
     (c.intervallo === 1 ? 'ogni giorno.' : `circa ogni ${c.intervallo} giorni.`);
   $('consiglio').textContent = pianta.consiglio;
 }
@@ -79,12 +107,13 @@ for (const [testo, valore] of risposte) {
     giorniFa = valore;
     mostraScheda();
   });
-  label.querySelector('input')!.checked = valore === null;
   ultima.append(label);
 }
 
 async function analizza(file: File) {
   const mia = ++richiesta;
+  ultimoFile = file;
+  mostraStato('attesa');
   URL.revokeObjectURL(anteprima.src);
   anteprima.src = URL.createObjectURL(file);
   anteprima.hidden = false;
@@ -117,11 +146,17 @@ async function analizza(file: File) {
       stato.textContent =
         'Non riconosco una pianta. Riprova più da vicino e con più luce, oppure scegli dall’elenco.';
     }
+    mostraAlternative(!riconosciuta);
+    mostraStato(riconosciuta ? 'risultato' : 'sconosciuta');
     mostraScheda();
     risultato.hidden = false;
+    if (riconosciuta) $('quando').focus({ preventScroll: true });
+    window.scrollTo({ top: 0 });
   } catch (errore) {
     console.error(errore);
-    if (mia === richiesta) stato.textContent = 'Non sono riuscito ad analizzare la foto. Controlla la connessione e riprova.';
+    if (mia !== richiesta) return;
+    stato.textContent = 'Non sono riuscito ad analizzare la foto. Controlla la connessione e riprova.';
+    mostraStato('errore');
   }
 }
 
@@ -133,3 +168,17 @@ for (const id of ['scatta', 'galleria']) {
     if (file) void analizza(file);
   });
 }
+
+$('riprova').addEventListener('click', () => {
+  if (ultimoFile) void analizza(ultimoFile);
+});
+$('manuale').addEventListener('click', () => {
+  // Scarta i risultati di un'eventuale foto precedente.
+  scelta = null;
+  elenco.value = '';
+  candidati.hidden = true;
+  mostraScheda();
+  mostraAlternative(true);
+  risultato.hidden = false;
+  elenco.focus();
+});
