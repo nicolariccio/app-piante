@@ -1,0 +1,468 @@
+[
+ {
+  "id": "basilico",
+  "nome": "Basilico",
+  "scientifico": "Ocimum basilicum",
+  "famiglia": "Lamiaceae",
+  "giorni": [
+   2,
+   1,
+   3,
+   5
+  ],
+  "consiglio": "Ama il terriccio sempre un po' umido. Sotto i 10 °C soffre: d'inverno tienilo in casa."
+ },
+ {
+  "id": "rosmarino",
+  "nome": "Rosmarino",
+  "scientifico": "Salvia rosmarinus",
+  "famiglia": "Lamiaceae",
+  "giorni": [
+   5,
+   3,
+   7,
+   14
+  ],
+  "consiglio": "Meglio asciutto che bagnato: i ristagni lo fanno marcire.",
+  "nomiModello": [
+   "Rosmarinus officinalis"
+  ]
+ },
+ {
+  "id": "salvia",
+  "nome": "Salvia",
+  "scientifico": "Salvia officinalis",
+  "famiglia": "Lamiaceae",
+  "giorni": [
+   5,
+   3,
+   7,
+   14
+  ],
+  "consiglio": "Lascia asciugare bene il terriccio tra un'annaffiatura e l'altra."
+ },
+ {
+  "id": "timo",
+  "nome": "Timo",
+  "scientifico": "Thymus vulgaris",
+  "famiglia": "Lamiaceae",
+  "giorni": [
+   6,
+   4,
+   8,
+   15
+  ],
+  "consiglio": "Sopporta la siccità molto meglio dell'acqua in eccesso."
+ },
+ {
+  "id": "menta",
+  "nome": "Menta",
+  "scientifico": "Mentha spicata",
+  "famiglia": "Lamiaceae",
+  "giorni": [
+   2,
+   1,
+   4,
+   8
+  ],
+  "consiglio": "Vuole terriccio fresco, soprattutto in estate."
+ },
+ {
+  "id": "origano",
+  "nome": "Origano",
+  "scientifico": "Origanum vulgare",
+  "famiglia": "Lamiaceae",
+  "giorni": [
+   5,
+   3,
+   7,
+   15
+  ],
+  "consiglio": "Poca acqua: il terriccio deve asciugarsi."
+ },
+ {
+  "id": "prezzemolo",
+  "nome": "Prezzemolo",
+  "scientifico": "Petroselinum crispum",
+  "famiglia": "Apiaceae",
+  "giorni": [
+   2,
+   1,
+   3,
+   6
+  ],
+  "consiglio": "Terriccio umido ma non inzuppato."
+ },
+ {
+  "id": "erba-cipollina",
+  "nome": "Erba cipollina",
+  "scientifico": "Allium schoenoprasum",
+  "famiglia": "Amaryllidaceae",
+  "giorni": [
+   3,
+   2,
+   5,
+   10
+  ],
+  "consiglio": "Non lasciarla seccare del tutto."
+ },
+ {
+  "id": "lavanda",
+  "nome": "Lavanda",
+  "scientifico": "Lavandula angustifolia",
+  "famiglia": "Lamiaceae",
+  "giorni": [
+   6,
+   4,
+   9,
+   18
+  ],
+  "consiglio": "Teme i ristagni. Svuota sempre il sottovaso."
+ },
+ {
+  "id": "geranio",
+  "nome": "Geranio",
+  "scientifico": "Pelargonium",
+  "famiglia": "Geraniaceae",
+  "giorni": [
+   4,
+   2,
+   6,
+   14
+  ],
+  "consiglio": "Bagna il terriccio, non le foglie. Il geranio edera (parigino) tiene più acqua: non esagerare.",
+  "nomiModello": [
+   "Pelargonium zonale",
+   "Pelargonium peltatum",
+   "Pelargonium x hortorum"
+  ]
+ },
+ {
+  "id": "petunia",
+  "nome": "Petunia / Surfinia",
+  "scientifico": "Petunia x hybrida",
+  "famiglia": "Solanaceae",
+  "giorni": [
+   2,
+   1,
+   3,
+   7
+  ],
+  "consiglio": "In pieno sole d'estate può chiedere acqua ogni giorno."
+ },
+ {
+  "id": "ciclamino",
+  "nome": "Ciclamino",
+  "scientifico": "Cyclamen persicum",
+  "famiglia": "Primulaceae",
+  "giorni": [
+   4,
+   6,
+   4,
+   4
+  ],
+  "consiglio": "Versa l'acqua dal sottovaso o sul bordo, mai sul centro del tubero."
+ },
+ {
+  "id": "primula",
+  "nome": "Primula",
+  "scientifico": "Primula vulgaris",
+  "famiglia": "Primulaceae",
+  "giorni": [
+   3,
+   3,
+   3,
+   4
+  ],
+  "consiglio": "Terriccio fresco, al riparo dal sole forte."
+ },
+ {
+  "id": "margherita",
+  "nome": "Margherita / Bellis",
+  "scientifico": "Bellis perennis",
+  "famiglia": "Asteraceae",
+  "giorni": [
+   3,
+   2,
+   4,
+   8
+  ],
+  "consiglio": "Annaffia quando la superficie è asciutta."
+ },
+ {
+  "id": "calendula",
+  "nome": "Calendula",
+  "scientifico": "Calendula officinalis",
+  "famiglia": "Asteraceae",
+  "giorni": [
+   3,
+   2,
+   5,
+   10
+  ],
+  "consiglio": "Si accontenta: evita il terriccio sempre bagnato."
+ },
+ {
+  "id": "gazania",
+  "nome": "Gazania",
+  "scientifico": "Gazania rigens",
+  "famiglia": "Asteraceae",
+  "giorni": [
+   5,
+   3,
+   7,
+   15
+  ],
+  "consiglio": "Resiste bene al secco e al sole."
+ },
+ {
+  "id": "ortensia",
+  "nome": "Ortensia",
+  "scientifico": "Hydrangea macrophylla",
+  "famiglia": "Hydrangeaceae",
+  "giorni": [
+   2,
+   1,
+   4,
+   10
+  ],
+  "consiglio": "Beve molto: se le foglie si afflosciano ha sete."
+ },
+ {
+  "id": "gelsomino",
+  "nome": "Falso gelsomino",
+  "scientifico": "Trachelospermum jasminoides",
+  "famiglia": "Apocynaceae",
+  "giorni": [
+   4,
+   2,
+   6,
+   12
+  ],
+  "consiglio": "Regolare in estate, scarsa in inverno."
+ },
+ {
+  "id": "bouganville",
+  "nome": "Bouganville",
+  "scientifico": "Bougainvillea glabra",
+  "famiglia": "Nyctaginaceae",
+  "giorni": [
+   5,
+   3,
+   7,
+   20
+  ],
+  "consiglio": "Un po' di secco favorisce la fioritura."
+ },
+ {
+  "id": "oleandro",
+  "nome": "Oleandro",
+  "scientifico": "Nerium oleander",
+  "famiglia": "Apocynaceae",
+  "giorni": [
+   4,
+   2,
+   6,
+   15
+  ],
+  "consiglio": "Abbondante in estate. Attenzione: è velenoso."
+ },
+ {
+  "id": "limone",
+  "nome": "Limone",
+  "scientifico": "Citrus limon",
+  "famiglia": "Rutaceae",
+  "giorni": [
+   4,
+   2,
+   6,
+   10
+  ],
+  "consiglio": "Bagna a fondo e lascia scolare."
+ },
+ {
+  "id": "olivo",
+  "nome": "Olivo",
+  "scientifico": "Olea europaea",
+  "famiglia": "Oleaceae",
+  "giorni": [
+   7,
+   4,
+   10,
+   20
+  ],
+  "consiglio": "In vaso va bagnato, ma poco spesso."
+ },
+ {
+  "id": "pomodoro",
+  "nome": "Pomodoro",
+  "scientifico": "Solanum lycopersicum",
+  "famiglia": "Solanaceae",
+  "giorni": [
+   2,
+   1,
+   3,
+   6
+  ],
+  "consiglio": "Acqua regolare, al piede e non sulle foglie."
+ },
+ {
+  "id": "peperoncino",
+  "nome": "Peperoncino",
+  "scientifico": "Capsicum annuum",
+  "famiglia": "Solanaceae",
+  "giorni": [
+   3,
+   1,
+   4,
+   10
+  ],
+  "consiglio": "Non far seccare del tutto il terriccio in estate."
+ },
+ {
+  "id": "fragola",
+  "nome": "Fragola",
+  "scientifico": "Fragaria vesca",
+  "famiglia": "Rosaceae",
+  "giorni": [
+   3,
+   1,
+   4,
+   8
+  ],
+  "consiglio": "Terriccio umido, frutti asciutti."
+ },
+ {
+  "id": "rosa",
+  "nome": "Rosa",
+  "scientifico": "Rosa chinensis",
+  "famiglia": "Rosaceae",
+  "giorni": [
+   3,
+   2,
+   5,
+   14
+  ],
+  "consiglio": "Bagna a fondo al piede della pianta."
+ },
+ {
+  "id": "begonia",
+  "nome": "Begonia",
+  "scientifico": "Begonia cucullata",
+  "famiglia": "Begoniaceae",
+  "giorni": [
+   3,
+   2,
+   5,
+   8
+  ],
+  "consiglio": "Terriccio appena umido."
+ },
+ {
+  "id": "edera",
+  "nome": "Edera",
+  "scientifico": "Hedera helix",
+  "famiglia": "Araliaceae",
+  "giorni": [
+   5,
+   3,
+   7,
+   12
+  ],
+  "consiglio": "Lascia asciugare i primi centimetri."
+ },
+ {
+  "id": "aloe",
+  "nome": "Aloe",
+  "scientifico": "Aloe vera",
+  "famiglia": "Asphodelaceae",
+  "giorni": [
+   14,
+   10,
+   21,
+   35
+  ],
+  "consiglio": "Pochissima acqua, soprattutto in inverno."
+ },
+ {
+  "id": "sedum",
+  "nome": "Sedum",
+  "scientifico": "Sedum palmeri",
+  "famiglia": "Crassulaceae",
+  "giorni": [
+   12,
+   8,
+   18,
+   30
+  ],
+  "consiglio": "Pianta grassa: nel dubbio, aspetta."
+ },
+ {
+  "id": "echeveria",
+  "nome": "Echeveria",
+  "scientifico": "Echeveria elegans",
+  "famiglia": "Crassulaceae",
+  "giorni": [
+   12,
+   8,
+   18,
+   30
+  ],
+  "consiglio": "Non lasciare acqua nella rosetta."
+ },
+ {
+  "id": "albero-di-giada",
+  "nome": "Albero di giada",
+  "scientifico": "Crassula ovata",
+  "famiglia": "Crassulaceae",
+  "giorni": [
+   14,
+   10,
+   21,
+   30
+  ],
+  "consiglio": "Foglie raggrinzite significano sete."
+ },
+ {
+  "id": "sansevieria",
+  "nome": "Sansevieria",
+  "scientifico": "Dracaena trifasciata",
+  "famiglia": "Asparagaceae",
+  "giorni": [
+   14,
+   10,
+   21,
+   35
+  ],
+  "consiglio": "Il marciume da troppa acqua è il rischio principale.",
+  "nomiModello": [
+   "Sansevieria trifasciata"
+  ]
+ },
+ {
+  "id": "pothos",
+  "nome": "Pothos",
+  "scientifico": "Epipremnum aureum",
+  "famiglia": "Araceae",
+  "giorni": [
+   7,
+   5,
+   9,
+   14
+  ],
+  "consiglio": "Annaffia quando i primi centimetri sono asciutti."
+ },
+ {
+  "id": "spatifillo",
+  "nome": "Spatifillo",
+  "scientifico": "Spathiphyllum wallisii",
+  "famiglia": "Araceae",
+  "giorni": [
+   5,
+   3,
+   6,
+   9
+  ],
+  "consiglio": "Quando ha sete piega le foglie."
+ }
+]

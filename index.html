@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2f6b3f" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪴</text></svg>" />
+    <title>Piante sul balcone</title>
+  </head>
+  <body>
+    <main>
+      <h1>Piante sul balcone</h1>
+      <p class="intro">Fotografa una pianta: ti dico qual è e quando annaffiarla. La foto resta sul telefono.</p>
+
+      <div class="azioni">
+        <label class="bottone primario">Scatta una foto<input id="scatta" type="file" accept="image/*" capture="environment" /></label>
+        <label class="bottone">Scegli dalla galleria<input id="galleria" type="file" accept="image/*" /></label>
+      </div>
+
+      <img id="anteprima" alt="La foto scelta" hidden />
+      <p id="stato" role="status"></p>
+
+      <section id="risultato" hidden>
+        <fieldset id="candidati"><legend>Quale di queste è?</legend></fieldset>
+        <label class="campo">Non è nessuna di queste? Cercala qui
+          <select id="elenco"><option value="">Scegli dall'elenco…</option></select>
+        </label>
+
+        <div id="scheda" hidden>
+          <fieldset id="ultima">
+            <legend>Quando l'hai annaffiata l'ultima volta?</legend>
+          </fieldset>
+          <div class="risposta" aria-live="polite">
+            <p id="quando"></p>
+            <p id="ritmo"></p>
+            <p id="consiglio"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

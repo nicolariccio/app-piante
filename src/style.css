@@ -1,0 +1,68 @@
+:root {
+  color-scheme: light dark;
+  --sfondo: #f5f7f2;
+  --carta: #fff;
+  --testo: #1d2a1f;
+  --tenue: #56665a;
+  --verde: #2f6b3f;
+  --su-verde: #fff;
+  --bordo: #d3ddd2;
+  font-family: system-ui, sans-serif;
+  line-height: 1.45;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sfondo: #121712;
+    --carta: #1b231c;
+    --testo: #e8efe6;
+    --tenue: #a9b8ab;
+    --verde: #8fd19e;
+    --su-verde: #10210f;
+    --bordo: #334036;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--sfondo); color: var(--testo); }
+main { max-width: 30rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+.intro, small { color: var(--tenue); }
+.azioni { display: grid; gap: 0.6rem; }
+.bottone {
+  display: block;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--verde);
+  border-radius: 0.75rem;
+  color: var(--verde);
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+.bottone.primario { background: var(--verde); color: var(--su-verde); }
+.bottone input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.bottone:focus-within, .opzione:focus-within { outline: 3px solid var(--verde); outline-offset: 2px; }
+#anteprima { display: block; width: 100%; max-height: 18rem; object-fit: cover; border-radius: 0.75rem; margin-top: 1rem; }
+fieldset { border: 0; padding: 0; margin: 1.25rem 0 0; }
+legend { font-weight: 600; margin-bottom: 0.5rem; padding: 0; }
+.opzione {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.8rem;
+  margin-bottom: 0.4rem;
+  background: var(--carta);
+  border: 1px solid var(--bordo);
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+.opzione:has(input:checked) { border-color: var(--verde); box-shadow: inset 0 0 0 1px var(--verde); }
+.opzione input { accent-color: var(--verde); }
+.opzione small { display: block; font-style: italic; }
+#ultima { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.4rem; }
+.campo { display: block; margin-top: 0.75rem; color: var(--tenue); }
+select { display: block; width: 100%; margin-top: 0.3rem; padding: 0.6rem; font: inherit; border-radius: 0.6rem; background: var(--carta); color: var(--testo); border: 1px solid var(--bordo); }
+.risposta { margin-top: 1.25rem; padding: 1rem; background: var(--carta); border: 2px solid var(--verde); border-radius: 0.75rem; }
+.risposta p { margin: 0 0 0.4rem; }
+.risposta p:last-child { margin: 0; color: var(--tenue); }
+#quando { font-size: 1.25rem; font-weight: 700; }
